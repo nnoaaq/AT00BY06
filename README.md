@@ -1,4 +1,4 @@
-# AT00BY06 IoT:in ja sulautettujen järjestelmien soveltaminen -
+# AT00BY06 IoT:in ja sulautettujen järjestelmien soveltaminen
 
 #### Ryhmäläisten toteuttamat koodit löytyvät omista kansiostaan (etunimi)
 
