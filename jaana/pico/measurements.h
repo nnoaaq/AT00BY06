@@ -1,7 +1,7 @@
 #ifndef MEASUREMENTS_H
 #define MEASUREMENTS_H
 
-#include "pico/stdlib.h"
+#include <stdint.h>
 
 #define MAX_MEASUREMENTS 5
 
@@ -12,10 +12,7 @@ typedef struct {
     uint32_t timestamp;
 } measurement_t;
 
-extern measurement_t measurements[MAX_MEASUREMENTS];
-
-extern int measurement_count;
-
-void save_measurement(float temperature, float humidity, float temperature2);
-
+int get_measurement_count(void);
+void reset_measurement_count(void);
+void save_measurement(float temperature, float humidity, float temperature2, measurement_t *measurements);
 #endif

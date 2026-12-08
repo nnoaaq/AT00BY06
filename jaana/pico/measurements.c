@@ -1,14 +1,21 @@
 #include "measurements.h"
-#include "pico/stdlib.h"
-#include <stdio.h>
 #include <string.h>
+#include <stdio.h>
 #include "ntp.h"
 
-measurement_t measurements[MAX_MEASUREMENTS];
-
-int measurement_count = 0;
-
-void save_measurement(float temperature, float humidity, float temperature2)
+static int measurement_count = 0;
+// Haetaan mittaussyklin kohta
+int get_measurement_count(void)
+{
+    return measurement_count;
+}
+// Nollataan tallennettujen kierrosten määrä
+void reset_measurement_count(void)
+{
+    measurement_count = 0;
+}
+// Tallenna mitatut arvot 5 arvon lähetyksiin
+void save_measurement(float temperature, float humidity, float temperature2, measurement_t *measurements )
 {
     if (MAX_MEASUREMENTS <= 0)
     {
@@ -20,6 +27,7 @@ void save_measurement(float temperature, float humidity, float temperature2)
     {
         idx = measurement_count;
         measurement_count++;
+        printf("kierros %d", measurement_count);
     }
     else
     {
@@ -32,8 +40,5 @@ void save_measurement(float temperature, float humidity, float temperature2)
     measurements[idx].dht_temperature = temperature;
     measurements[idx].ds18b20_temperature = temperature2;
     measurements[idx].humidity = humidity;
-    // TEE: muuta että hakee tässä ajan
-    measurements[idx].timestamp = (long)current_epoch_time;
-
-    printf("Aikaleima: %lu\n", (unsigned long)measurements[idx].timestamp);
+    measurements[idx].timestamp = get_current_epoch_time();
 }
