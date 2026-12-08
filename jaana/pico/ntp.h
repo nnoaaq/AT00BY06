@@ -4,9 +4,6 @@
 #include "pico/stdlib.h"
 #include "pico/cyw43_arch.h"
 
-
-extern time_t current_epoch_time;
-
 typedef struct NTP_T_ {
     ip_addr_t ntp_server_address;
     struct udp_pcb *ntp_pcb;
@@ -26,5 +23,7 @@ void run_ntp_test(void);
 NTP_T* ntp_init(void);
 void ntp_start(NTP_T *state);
 void ntp_deinit(NTP_T *state);
+time_t get_current_epoch_time(void);
+void set_current_epoch_time(time_t t);
 
 #endif
