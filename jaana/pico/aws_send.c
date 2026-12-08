@@ -5,61 +5,43 @@
 #include "aws_send.h"
 #include "aws_certs.h"
 #include "tls.h"
+#include "signal.h"
+#include "pico_wifi_scan.h"
 
-static void blink()
-{
-    sleep_ms(50);
-    gpio_put(LED_PIN, 1);
-    sleep_ms(100);
-    gpio_put(LED_PIN, 0);
-}
-
-void process_and_send_measurements(const char *dht_id, const char *ds_id, bool wifi)
+// Jsonin muodostus ja sen lähettäminen AWS
+void process_and_send_measurements(const char *dht_id, const char *ds_id, measurement_t *measurements)
 {
     (void)ds_id;
+    int count = get_measurement_count();
 
     // Staattinen puskuri säästää pino-muistia (stack)
     static char json_buffer[1024];
 
-    if (current_epoch_time <= 0)
+    if (get_current_epoch_time() <= 0 || !wifi_connection_ok())
     {
-        printf("Varoitus: NTP-aikaa ei ole vielä haettu (current_epoch_time == 0).\n");
+        printf("Lähetystä ei voida suorittaa: NTP-aika puuttuu tai Wi-Fi ei ole yhdistetty\n");
     }
 
-    int json_len = create_json_dht(json_buffer, sizeof(json_buffer), dht_id);
+    int json_len = create_json_dht(json_buffer, sizeof(json_buffer), dht_id, measurements);
     if (json_len < 0)
     {
-        printf("Virhe DHT22 JSON-muodostuksessa.\n");
+        printf("Virhe DHT22 JSON-muodostuksessa (puskuri täynnä tai virhe).\n");
         return;
     }
 
-    printf("JSON (%d tavua):\n%s\n", json_len, json_buffer);
+    printf("%s\n", json_buffer);
 
-    bool sent = false;
-    if (current_epoch_time > 0 && wifi)
-    {
-        printf("Lähetetään DHT22 JSON AWS:ään...\n");
-        sent = send_http_post(
-            AWS_HOST,
-            AWS_PORT,
-            AWS_PATH,
-            AWS_AUTHORIZATION,
-            json_buffer);
-    }
-    else
-    {
-        printf("NTP-aika puuttuu tai Wi-Fi ei ole yhdistetty.\n");
-    }
+    printf("Lähetetään DHT22 JSON AWS:ään...\n");
 
-    if (sent)
+    if (send_http_post(json_buffer))
     {
         printf("Lähetys AWS:ään onnistui!\n");
-        blink();
-        blink();
-        measurement_count = 0;
+        blink(LED_GREEN_PIN);
+        blink(LED_GREEN_PIN);
+        reset_measurement_count();
     }
     else
     {
-        printf("Lähetys epäonnistui.\n");
+        printf("Lähetys epäonnistui – säilytetään mittaukset seuraavaa yritystä varten.\n");
     }
 }
