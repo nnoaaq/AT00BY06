@@ -12,7 +12,6 @@
 void process_and_send_measurements(const char *dht_id, const char *ds_id, measurement_t *measurements)
 {
     (void)ds_id;
-    int count = get_measurement_count();
 
     // Staattinen puskuri säästää pino-muistia (stack)
     static char json_buffer[1024];
