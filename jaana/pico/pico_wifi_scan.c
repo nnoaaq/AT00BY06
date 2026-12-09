@@ -83,7 +83,7 @@ void scan_worker_fn(async_context_t *context, async_at_time_worker_t *worker)
         schedule_scan(cyw43_arch_async_context(), state, worker, WIFI_SCAN_INTERVAL_MS);
     }
 }
-// tarkistaa wifiyhteyden ja NTP ajastimen ja tarvittaessa tehdään uudelleen käynnistys
+// tarkistaa wifiyhteyden ja NTP ajastimen sekä tarvittaessa uudelleen käynnistys
 void check_wifi_scan(wifi_scan_state_t *scan_state, async_at_time_worker_t *scan_worker, NTP_T **ntp_state)
 {
     if (!scan_state || !scan_worker || !ntp_state)
@@ -147,10 +147,7 @@ void check_wifi_scan(wifi_scan_state_t *scan_state, async_at_time_worker_t *scan
         schedule_scan(cyw43_arch_async_context(), scan_state, scan_worker, WIFI_SCAN_INTERVAL_MS);
         return;
     }
-    // Varmista skannauksen uudelleenajastus:
-    // Jos !wifi_connection_ok() eikä skannaus ole käynnissä (!cyw43_wifi_scan_active(&cyw43_state)),
-    // varmista että scan_worker on ajastettu (esim. oma lippu scan_scheduled tai ajastuksen varmistus,
-    // ettei se jää vahingossa ajastamatta).
+    // Varmista skannauksen uudelleenajastus
     if (!wifi_connection_ok() && !cyw43_wifi_scan_active(&cyw43_state) && !scan_state->scan_scheduled)
     {
         schedule_scan(cyw43_arch_async_context(), scan_state, scan_worker, WIFI_SCAN_INTERVAL_MS);
