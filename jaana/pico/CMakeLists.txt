@@ -20,10 +20,17 @@ add_executable(prac
     main.c
     sensor_tasks.c
     tls.c
-    aws.c
+    aws_send.c
     ntp.c
+    signal.c
 )
 add_subdirectory(drivers/ds18b20/onewire_library)
+
+target_compile_options(prac PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
 
 target_include_directories(prac PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
@@ -36,6 +43,7 @@ target_link_libraries(prac
     hardware_pio
     hardware_vreg
     hardware_clocks
+    hardware_pwm
     pico_cyw43_arch_lwip_poll
     onewire_library
     pico_mbedtls
