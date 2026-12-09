@@ -1,11 +1,13 @@
 # Pico W Pico W lämpö- ja kosteusmittari tuuletuksen aktivoinnilla
+LAB AMK:n IoT:in ja sulautettujen järjestelmien kurssimoduulin lopputehtävään tehty sovellus, joka mittaa ilmankosteutta ja lämpötilaa.
 
 ## 1. Mitä laite tekee
 
 Laite mittaa lämpötilaa ja ilmankosteutta DHT22-anturilla ja lämpöä DS18B20-anturilla. 
 Se laskee DHT22 mittauksista keskiarvon. Mikäli kynnysraja ylitetään/alitetaan tallentuu mittaustulos ja viiden mittauksen kerryttyä lähettää DHT22 mittaukset Wi-Fi-verkon kautta pilvipalvelimelle (AWS). 
 Jos verkko katkeaa, mittaukset jatkuvat edelleen. 
-DS18B20-anturin mittauksilla(tasaisempi ja luotettavampi mittaustulos) asettetaan tuulettimen käynnistäminen ja sammuttaminen ja tämä toiminto alkaa sähkökatkoksen jälkeen silloinkin kun NTP aikaa ei jostain syystä ole vielä saatu.
+DS18B20-anturin mittauksilla(tasaisempi ja luotettavampi mittaustulos) asettetaan tuulettimen käynnistäminen ja sammuttaminen ja tämä toiminto alkaa sähkökatkoksen jälkeen silloinkin kun NTP aikaa ei jostain syystä ole vielä saatu. 
+Lisäksi kriittisten lämpötilarajojen ylitettyä tai alitettua punainen led hälytys. AWS lähetyksen onnistuttua vihreä led vilkkuu.
 
 ## 2. Käyttöönotto
 
@@ -60,8 +62,9 @@ Tämän raportin tulokset ovat pääasiassa testaajan havaintoja. Yksikkötestau
 
 ## 4. Testitapaukset ja tulokset
 
-Virran katkeaminen: ohjelma alkaa alusta.
-WiFi-yhteyden katkeaminen: etsii verkon uudelleen ja jatkaa jäädystä kohdasta useinmiten.
+- Virran katkeaminen: ohjelma alkaa alusta.
+- WiFi-yhteyden katkeaminen: etsii verkon uudelleen ja jatkaa jäädystä kohdasta useinmiten.
+- Tiedoston measurements yksikkötesti suoritettu hyväksytysti.
 
 ## 5. Johtopäätökset
 
