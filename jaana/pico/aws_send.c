@@ -20,6 +20,7 @@ void process_and_send_measurements(const char *dht_id, const char *ds_id, measur
     if (get_current_epoch_time() <= 0 || !wifi_connection_ok())
     {
         printf("Lähetystä ei voida suorittaa: NTP-aika puuttuu tai Wi-Fi ei ole yhdistetty\n");
+        return;
     }
 
     int json_len = create_json_dht(json_buffer, sizeof(json_buffer), dht_id, measurements);
