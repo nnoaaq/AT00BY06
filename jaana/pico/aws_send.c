@@ -3,7 +3,6 @@
 #include "ntp.h"
 #include "sensors_led.h"
 #include "aws_send.h"
-#include "aws_certs.h"
 #include "tls.h"
 #include "signal.h"
 #include "pico_wifi_scan.h"
